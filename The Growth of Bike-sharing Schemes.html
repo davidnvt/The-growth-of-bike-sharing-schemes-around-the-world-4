@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Growth of Bike-sharing Schemes | IELTS Reading &amp; Vocabulary</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #ffffff;
+        color: #000000;
+        font-size: 15px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #c1c1c1; }
+    ::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+
+    /* ---------- TOP BAR ---------- */
+    .topbar {
+        flex: 0 0 auto;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        background: #ffffff;
+        border-bottom: 1px solid #d0d0d0;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 18px; }
+    .logo { font-weight: 700; font-size: 22px; letter-spacing: 1px; color: #d4002a; }
+    .candidate { font-size: 14px; color: #333; }
+    .candidate a { color: #0b57d0; font-weight: 700; text-decoration: none; }
+    .candidate a:hover { text-decoration: underline; }
+
+    .topbar-right { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+    .score { font-weight: 700; border: 1px solid #000; padding: 3px 10px; }
+    .btn-reset {
+        font-family: inherit; font-size: 13px;
+        background: #fff; border: 1px solid #767676; padding: 4px 12px; cursor: pointer;
+    }
+    .btn-reset:hover { background: #f0f0f0; }
+
+    /* ---------- PART BAR ---------- */
+    .part-bar {
+        flex: 0 0 auto;
+        background: #f1f2ec;
+        border-bottom: 1px solid #d0d0d0;
+        padding: 10px 20px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .part-bar strong { font-size: 15px; }
+
+    /* ---------- MAIN SPLIT ---------- */
+    .dashboard { flex: 1 1 auto; display: flex; min-height: 0; }
+    .reading-panel { width: 50%; overflow-y: auto; padding: 24px 32px 40px; background: #ffffff; }
+    .divider {
+        flex: 0 0 8px;
+        background: #e5e5e5;
+        border-left: 1px solid #d0d0d0;
+        border-right: 1px solid #d0d0d0;
+    }
+    .quiz-panel { width: 50%; overflow-y: auto; padding: 24px 32px 40px; background: #ffffff; }
+
+    .reading-panel h1 { font-size: 20px; font-weight: 700; text-align: center; margin-bottom: 20px; }
+    .reading-panel p { font-size: 15px; line-height: 1.7; margin-bottom: 16px; text-align: left; }
+
+    /* ---------- QUESTIONS ---------- */
+    .q-block { margin-bottom: 36px; }
+    .q-block h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .q-instr { font-size: 15px; line-height: 1.6; margin-bottom: 14px; }
+    .q-instr p { margin-bottom: 4px; }
+
+    .notes-box {
+        border: 1px solid #000;
+        padding: 18px 22px;
+        line-height: 2.3;
+        font-size: 15px;
+    }
+    .notes-box h3 { font-size: 16px; font-weight: 700; text-align: center; margin-bottom: 6px; }
+
+    .gap {
+        display: inline-block;
+        width: 110px;
+        height: 26px;
+        padding: 0 4px;
+        margin: 0 3px;
+        border: 1px solid #767676;
+        border-radius: 0;
+        font-family: inherit;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+        background: #fff;
+        color: #000;
+    }
+    .gap::placeholder { color: #000; font-weight: 700; }
+    .gap:focus { outline: 2px solid #0b57d0; outline-offset: 0; border-color: #0b57d0; }
+    .gap:disabled { color: #000; background: #fff; }
+    .gap.correct { border: 2px solid #1e8e3e; background: #e9f6ec; }
+    .gap.wrong { border: 2px solid #d4002a; background: #fdecee; }
+
+    /* ---------- GIẢI THÍCH TIẾNG VIỆT ---------- */
+    .exp {
+        display: none;
+        margin-top: 10px;
+        border: 1px solid #d0d0d0;
+        border-left: 4px solid #767676;
+        background: #fafafa;
+        padding: 10px 14px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    .exp.show { display: block; }
+    .exp.ok { border-left-color: #1e8e3e; }
+    .exp.bad { border-left-color: #d4002a; }
+    .exp .verdict { font-weight: 700; margin-bottom: 6px; }
+    .exp.ok .verdict { color: #1e8e3e; }
+    .exp.bad .verdict { color: #d4002a; }
+    .exp p { margin-bottom: 4px; }
+    .exp .quote {
+        font-style: italic;
+        background: #fff;
+        border: 1px dashed #c8c8c8;
+        padding: 6px 10px;
+        margin: 6px 0;
+    }
+    .exp .tip { color: #6b4e00; background: #fff8e1; padding: 4px 8px; margin-top: 6px; }
+
+    .summary {
+        display: none;
+        border: 2px solid #000;
+        padding: 12px 16px;
+        margin-bottom: 24px;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    .summary.show { display: block; }
+
+    /* ---------- BOTTOM NAV ---------- */
+    .navbar {
+        flex: 0 0 auto;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 20px;
+        border-top: 1px solid #d0d0d0;
+        background: #ffffff;
+    }
+    .nav-part { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-part > span { font-weight: 700; margin-right: 8px; font-size: 14px; }
+    .nav-num {
+        width: 28px; height: 28px;
+        font-family: inherit; font-size: 13px;
+        border: 1px solid #767676; background: #fff; cursor: pointer;
+    }
+    .nav-num:hover { border-color: #000; }
+    .nav-num.answered { background: #e5e5e5; border-color: #333; font-weight: 700; }
+    .nav-num.correct { background: #1e8e3e; border-color: #1e8e3e; color: #fff; }
+    .nav-num.wrong { background: #d4002a; border-color: #d4002a; color: #fff; }
+
+    .btn-submit {
+        font-family: inherit; font-size: 14px; font-weight: 700;
+        background: #000; color: #fff; border: 1px solid #000;
+        padding: 8px 18px; cursor: pointer; white-space: nowrap;
+    }
+    .btn-submit:hover { background: #333; }
+    .btn-submit:disabled { background: #a0a0a0; border-color: #a0a0a0; cursor: not-allowed; }
+
+    /* ---------- HIGHLIGHT & NOTES ---------- */
+    mark.hl { background: #ffeb3b; color: inherit; cursor: pointer; padding: 0; }
+    mark.hl.has-note { background: #cfe3ff; border-bottom: 2px solid #0b57d0; }
+    mark.hl.note-end::after { content: "📝"; font-size: 11px; margin-left: 2px; }
+    .hl-menu, .note-pop {
+        position: fixed; display: none; z-index: 1000;
+        background: #fff; border: 1px solid #767676;
+        box-shadow: 0 3px 10px rgba(0,0,0,.2);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .hl-menu button {
+        display: block; width: 100%; min-width: 120px; text-align: left;
+        padding: 8px 16px; border: none; background: #fff;
+        font: 14px Arial, Helvetica, sans-serif; cursor: pointer;
+    }
+    .hl-menu button:hover { background: #e8eef9; }
+    .hl-menu button + button { border-top: 1px solid #eee; }
+    .note-pop { padding: 10px; width: 270px; }
+    .note-pop .np-title { font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+    .note-pop .np-quote { font-size: 12px; color: #555; font-style: italic; margin-bottom: 6px; max-height: 40px; overflow: hidden; }
+    .note-pop textarea {
+        width: 100%; height: 90px; resize: vertical; padding: 6px;
+        font: 14px Arial, Helvetica, sans-serif; border: 1px solid #767676;
+    }
+    .note-pop .np-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
+    .note-pop .np-actions button { font: 13px Arial; padding: 4px 12px; border: 1px solid #767676; background: #fff; cursor: pointer; }
+    .note-pop .np-actions .np-save { background: #000; color: #fff; border-color: #000; }
+    .part-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+
+    /* ---------- TỪ VỰNG ---------- */
+    :root { --b1-color: #c99700; --b2-color: #2c9c6e; --c1-color: #d45c8c; --c2-color: #9b59b6; }
+    .legend {
+        position: sticky; top: -24px; z-index: 5;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+        background: #fff; border-bottom: 1px solid #e0e0e0;
+        padding: 8px 0; margin: -8px 0 16px; font-size: 13px;
+    }
+    .legend .dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+    .legend .dot span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .v { cursor: pointer; padding: 0 1px; }
+    .v.b1 { background: rgba(201, 151, 0, 0.10); border-bottom: 2px solid var(--b1-color); }
+    .v.b2 { background: rgba(44, 156, 110, 0.10); border-bottom: 2px solid var(--b2-color); }
+    .v.c1 { background: rgba(212, 92, 140, 0.10); border-bottom: 2px solid var(--c1-color); }
+    .v.c2 { background: rgba(155, 89, 182, 0.10); border-bottom: 2px solid var(--c2-color); }
+    .v:has(mark.hl) { background: transparent; }
+    .v mark.hl.has-note { background: #cfe3ff; }
+    .dynamic-tooltip {
+        position: fixed; z-index: 10000; pointer-events: none;
+        background: #222; color: #f5f5f5; padding: 10px 14px;
+        width: 300px; max-width: 85vw; font-size: 13px; line-height: 1.5;
+        box-shadow: 0 6px 18px rgba(0,0,0,.3); font-family: Arial, Helvetica, sans-serif;
+    }
+    .dynamic-tooltip b { color: #ffd54f; display: block; margin-bottom: 3px; font-size: 14px; }
+    .dynamic-tooltip i { color: #bbb; font-size: 12px; }
+    .dynamic-tooltip .synonym { margin-top: 6px; border-top: 1px solid #555; padding-top: 5px; color: #b9e6c9; font-size: 12px; }
+    .dynamic-tooltip .context-note { margin-top: 6px; border-top: 1px solid #555; padding-top: 5px; color: #ffd54f; font-size: 12px; }
+    .vocab-title { font-size: 17px; margin: 28px 0 10px; }
+    .vocab-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .vocab-table th { background: #f1f2ec; border: 1px solid #c8c8c8; padding: 8px; text-align: left; }
+    .vocab-table td { border: 1px solid #d8d8d8; padding: 7px 8px; vertical-align: top; }
+    .vocab-table tr:nth-child(even) td { background: #fafafa; }
+    .level-badge { display: inline-block; padding: 1px 6px; font-size: 11px; font-weight: 700; color: #fff; margin-left: 6px; }
+
+    @media (max-width: 900px) {
+        body { overflow: auto; height: auto; display: block; }
+        .dashboard { flex-direction: column; }
+        .reading-panel, .quiz-panel { width: 100%; padding: 20px; overflow: visible; }
+        .divider { flex: 0 0 8px; border: none; border-top: 1px solid #d0d0d0; border-bottom: 1px solid #d0d0d0; }
+        .topbar { height: auto; flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
+        .navbar { position: sticky; bottom: 0; height: auto; padding: 8px 12px; flex-wrap: wrap; }
+        .candidate { font-size: 13px; }
+    }
+
+    /* ---------- RIÊNG BÀI NÀY ---------- */
+    .reading-panel p .para-letter { font-weight: 700; margin-right: 8px; }
+    .match-wrap { overflow-x: auto; }
+    .match-table { border-collapse: collapse; width: 100%; font-size: 15px; margin-top: 4px; }
+    .match-table th, .match-table td { border: 1px solid #a0a0a0; padding: 7px 4px; text-align: center; vertical-align: middle; }
+    .match-table th { background: #f1f2ec; font-weight: 700; }
+    .match-table td:first-child, .match-table th:first-child { text-align: left; width: 52%; min-width: 200px; line-height: 1.5; padding: 7px 6px; }
+    .match-table td:first-child b { margin-right: 6px; }
+    .match-table td.cell { cursor: pointer; }
+    .match-table td.cell:hover { background: #f6f6f0; }
+    .match-table input { width: 16px; height: 16px; accent-color: #000; cursor: pointer; }
+    .match-table td.is-correct { background: #e9f6ec; outline: 2px solid #1e8e3e; outline-offset: -2px; }
+    .match-table td.is-wrong { background: #fdecee; }
+    .exp-title { font-weight: 700; font-size: 16px; margin: 20px 0 6px; display: none; }
+    .exp-title.show { display: block; }
+
+    .mc-question { font-size: 15px; line-height: 1.6; margin-bottom: 10px; }
+    .mc-options { display: flex; flex-direction: column; gap: 2px; }
+    .mc-options label {
+        display: flex; align-items: flex-start; gap: 10px;
+        padding: 5px 8px; font-size: 15px; line-height: 1.5; cursor: pointer; width: fit-content;
+    }
+    .mc-options label:hover { background: #f1f2ec; }
+    .mc-options input { width: 16px; height: 16px; margin-top: 3px; accent-color: #000; flex-shrink: 0; }
+    .mc-options label b { min-width: 14px; }
+    .mc-options label.is-correct { background: #e9f6ec; font-weight: 700; }
+    .mc-options label.is-wrong { background: #fdecee; text-decoration: line-through; }
+    .opt-list { margin: 6px 0 0 0; padding-left: 0; list-style: none; }
+    .opt-list li { margin-bottom: 4px; }
+    .notes-box p { margin: 0; }
+    .toast {
+        position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%);
+        background: #222; color: #fff; padding: 8px 16px; font-size: 14px; z-index: 2000;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-left">
+        <span class="logo">IELTS</span>
+        <span class="candidate"><a href="https://www.facebook.com/nvtielts/" target="_blank" rel="noopener">Nguyễn Văn Thắng</a></span>
+    </div>
+    <div class="topbar-right">
+        <span class="score" id="scoreDisplay">0 / 13</span>
+        <button class="btn-reset" id="resetQuizBtn">Làm lại</button>
+    </div>
+</header>
+
+<div class="part-bar">
+    <div><strong>Part 2</strong><br>Read the text and answer questions 14–26.</div>
+</div>
+
+<main class="dashboard">
+    <section class="reading-panel">
+        <h1>The growth of bike-sharing schemes around the world</h1>
+
+        <div class="legend">
+            <span class="dot"><span style="background: var(--b1-color);"></span>B1</span>
+            <span class="dot"><span style="background: var(--b2-color);"></span>B2</span>
+            <span class="dot"><span style="background: var(--c1-color);"></span>C1</span>
+            <span class="dot"><span style="background: var(--c2-color);"></span>C2</span>
+        </div>
+
+        <p><span class="para-letter">A</span>The <span class="v b1" data-word="original" data-level="b1">original</span> idea for an <span class="v b1" data-word="urban" data-level="b1">urban</span> bike-sharing <span class="v b2" data-word="scheme" data-level="b2">scheme</span> <span class="v b2" data-word="dates back to" data-level="b2">dates back to</span> a summer's day in Amsterdam in 1965. Provo, the organisation that <span class="v b2" data-word="came up with" data-level="b2">came up with</span> the idea, was a group of <span class="v b1" data-word="Dutch" data-level="b1">Dutch</span> activists who wanted to change society. They believed the scheme, which was known as the Witte Fietsenplan, was an answer to the <span class="v b2" data-word="perceived" data-level="b2">perceived</span> threats of air pollution and <span class="v c1" data-word="consumerism" data-level="c1">consumerism</span>. In the centre of Amsterdam, they painted a small number of used bikes white. They also <span class="v b2" data-word="distributed" data-level="b2">distributed</span> <span class="v b2" data-word="leaflets" data-level="b2">leaflets</span> describing the dangers of cars and inviting people to use the white bikes. The bikes were then left unlocked at various locations around the city, to be used by anyone in need of transport.</p>
+        <p><span class="para-letter">B</span>Luud Schimmelpennink, a Dutch industrial engineer who still lives and cycles in Amsterdam, was heavily <span class="v b2" data-word="involved" data-level="b2">involved</span> in the original scheme. He <span class="v b2" data-word="recalls" data-level="b2">recalls</span> how the scheme succeeded in attracting <span class="v b1" data-word="a great deal of" data-level="b1">a great deal of</span> attention — particularly when it came to publicising Provo's aims — but <span class="v b2" data-word="struggled" data-level="b2">struggled</span> to <span class="v b2" data-word="get off the ground" data-level="b2">get off the ground</span>. The police were <span class="v b2" data-word="opposed to" data-level="b2">opposed to</span> Provo's <span class="v c1" data-word="initiatives" data-level="c1">initiatives</span> and almost as soon as the white bikes were distributed around the city, they removed them. However, for Schimmelpennink and for bike-sharing schemes in general, this was just the beginning. ‘The first Witte Fietsenplan was just a <span class="v b2" data-word="symbolic" data-level="b2">symbolic</span> thing,’ he says. ‘We painted a few bikes white, that was all. Things got more serious when I became a member of the Amsterdam city <span class="v b2" data-word="council" data-level="b2">council</span> two years later.’</p>
+        <p><span class="para-letter">C</span>Schimmelpennink <span class="v b2" data-word="seized" data-level="b2">seized</span> this opportunity to <span class="v b1" data-word="present" data-level="b1">present</span> a more <span class="v c1" data-word="elaborate" data-level="c1">elaborate</span> Witte Fietsenplan to the city council. ‘My idea was that the <span class="v b2" data-word="municipality" data-level="b2">municipality</span> of Amsterdam would distribute 10,000 white bikes over the city, for everyone to use,’ he explains. ‘I made serious calculations. It <span class="v b2" data-word="turned out" data-level="b2">turned out</span> that a white bicycle — per person, per kilometre — would cost the municipality only 10% of what it <span class="v b2" data-word="contributed" data-level="b2">contributed</span> to public transport per person per kilometre.’ Nevertheless, the council <span class="v b2" data-word="rejected" data-level="b2">rejected</span> the plan. ‘They said that the bicycle belongs to the past. They saw a <span class="v b2" data-word="glorious" data-level="b2">glorious</span> future for the car,’ says Schimmelpennink. But he was not in the least <span class="v b2" data-word="discouraged" data-level="b2">discouraged</span>.</p>
+        <p><span class="para-letter">D</span>Schimmelpennink never stopped believing in bike-sharing, and in the mid-90s, two Danes asked for his help to set up a system in Copenhagen. The result was the world's first large-scale bike-share programme. It worked on a <span class="v b2" data-word="deposit" data-level="b2">deposit</span>: ‘You <span class="v b1" data-word="dropped" data-level="b1">dropped</span> a coin in the bike and when you returned it, you got your money back.’ After setting up the Danish system, Schimmelpennink decided to try his luck again in the Netherlands — and this time he succeeded in <span class="v c1" data-word="arousing" data-level="c1">arousing</span> the interest of the Dutch Ministry of Transport. ‘Times had changed,’ he <span class="v b2" data-word="recalls" data-level="b2">recalls</span>. ‘People had become more <span class="v c1" data-word="environmentally conscious" data-level="c1">environmentally conscious</span>, and the Danish experiment had proved that bike-sharing was a real <span class="v b2" data-word="possibility" data-level="b2">possibility</span>.’ A new Witte Fietsenplan was launched in 1999 in Amsterdam. However, riding a white bike was no longer free; it cost one guilder per trip and payment was made with a chip card developed by the Dutch bank Postbank. Schimmelpennink designed <span class="v c1" data-word="conspicuous" data-level="c1">conspicuous</span>, <span class="v b2" data-word="sturdy" data-level="b2">sturdy</span> white bikes locked in special <span class="v b2" data-word="racks" data-level="b2">racks</span> which could be opened with the chip card — the plan started with 250 bikes, distributed over five <span class="v b1" data-word="stations" data-level="b1">stations</span>.</p>
+        <p><span class="para-letter">E</span>Theo Molenaar, who was a system designer for the project, worked alongside Schimmelpennink. ‘I remember when we were testing the bike racks, he announced that he had already designed better ones. But of course, we had to go through with the ones we had.’ The system, however, was <span class="v c1" data-word="prone to" data-level="c1">prone to</span> <span class="v b2" data-word="vandalism" data-level="b2">vandalism</span> and <span class="v b2" data-word="theft" data-level="b2">theft</span>. ‘After every weekend there would always be a couple of bikes missing,’ Molenaar says. ‘I really have no idea what people did with them, because they could <span class="v b2" data-word="instantly" data-level="b2">instantly</span> be recognised as white bikes.’ But the biggest <span class="v b2" data-word="blow" data-level="b2">blow</span> came when Postbank decided to <span class="v b2" data-word="abolish" data-level="b2">abolish</span> the chip card, because it wasn't <span class="v b2" data-word="profitable" data-level="b2">profitable</span>. ‘That chip card was <span class="v c1" data-word="pivotal" data-level="c1">pivotal</span> to the system,’ Molenaar says. ‘To continue the project we would have needed to set up another system, but the business partner had lost interest.’</p>
+        <p><span class="para-letter">F</span>Schimmelpennink was disappointed, but — characteristically — not for long. In 2002 he got a call from the French advertising <span class="v b2" data-word="corporation" data-level="b2">corporation</span> JC Decaux, who wanted to set up his bike-sharing scheme in Vienna. ‘That went really well. After Vienna, they set up a system in Lyon. Then in 2007, Paris followed. That was a <span class="v c1" data-word="decisive" data-level="c1">decisive</span> moment in the history of bike-sharing.’ The huge and unexpected success of the Parisian bike-sharing programme, which now <span class="v b2" data-word="boasts" data-level="b2">boasts</span> more than 20,000 bicycles, inspired cities all over the world to set up their own schemes, all <span class="v b2" data-word="modelled on" data-level="b2">modelled on</span> Schimmelpennink’s. ‘It's wonderful that this happened,’ he says. ‘But financially I didn't really benefit from it, because I never <span class="v b2" data-word="filed for" data-level="b2">filed for</span> a <span class="v b2" data-word="patent" data-level="b2">patent</span>.’</p>
+        <p><span class="para-letter">G</span>In Amsterdam today, 38% of all trips are made by bike and, along with Copenhagen, it is <span class="v b2" data-word="regarded" data-level="b2">regarded</span> as one of the two most cycle-friendly capitals in the world — but the city never got another Witte Fietsenplan. Molenaar believes this may be because everybody in Amsterdam already has a bike. Schimmelpennink, however, cannot see that this changes Amsterdam's need for a bike-sharing scheme. ‘People who travel on the underground don't carry their bikes around. But often they need <span class="v c1" data-word="additional" data-level="c1">additional</span> transport to reach their final <span class="v b2" data-word="destination" data-level="b2">destination</span>.’ Although he thinks it is strange that a city like Amsterdam does not have a successful bike-sharing scheme, he is <span class="v b2" data-word="optimistic" data-level="b2">optimistic</span> about the future. ‘In the ‘60s we didn’t <span class="v b2" data-word="stand a chance" data-level="b2">stand a chance</span> because people were prepared to give their lives to keep cars in the city. But that <span class="v c1" data-word="mentality" data-level="c1">mentality</span> has totally changed. Today everybody <span class="v b2" data-word="longs for" data-level="b2">longs for</span> cities that are not <span class="v b2" data-word="dominated" data-level="b2">dominated</span> by cars.’</p>
+
+        <h2 class="vocab-title">Vocabulary</h2>
+        <table class="vocab-table" id="vocab-table">
+            <thead><tr><th>Word</th><th>IPA</th><th>Meaning</th><th>Synonym(s)</th></tr></thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="quiz-panel" id="quizPanel">
+        <div class="summary" id="summary"></div>
+        <div id="quiz-container"></div>
+    </section>
+</main>
+
+<footer class="navbar">
+    <div class="nav-part" id="navPart"><span>Part 2</span></div>
+    <button class="btn-submit" id="navSubmitBtn">Nộp bài</button>
+</footer>
+
+<div class="toast" id="toast"></div>
+<div class="hl-menu" id="hlMenu"></div>
+<div class="note-pop" id="notePop">
+    <div class="np-title">Notes</div>
+    <div class="np-quote" id="npQuote"></div>
+    <textarea id="npText" placeholder="Ghi chú của bạn..."></textarea>
+    <div class="np-actions">
+        <button id="npDelete">Delete</button>
+        <button id="npCancel">Cancel</button>
+        <button class="np-save" id="npSave">Save</button>
+    </div>
+</div>
+
+<script>
+    // ---------- ĐÁP ÁN ----------
+    const PARAS = 'ABCDEFG'.split('');
+    const CORRECT = {
+        q14: "E", q15: "C", q16: "F", q17: "C", q18: "A",
+        mc19: ["B", "D"],
+        mc21: ["D", "E"],
+        q23: ["activists"], q24: ["consumerism"], q25: ["leaflets"], q26: ["police"]
+    };
+
+    const matchItems = [
+        { num: 14, text: "a description of how people misused a bike-sharing scheme" },
+        { num: 15, text: "an explanation of why a proposed bike-sharing scheme was turned down" },
+        { num: 16, text: "a reference to a person being unable to profit from their work" },
+        { num: 17, text: "an explanation of the potential savings a bike-sharing scheme would bring" },
+        { num: 18, text: "a reference to the problems a bike-sharing scheme was intended to solve" }
+    ];
+    const mcGroups = {
+        mc19: {
+            first: 19,
+            question: "Which <b>TWO</b> of the following statements are made in the text about the Amsterdam bike-sharing scheme of 1999?",
+            options: {
+                A: "It was initially opposed by a government department.",
+                B: "It failed when a partner in the scheme withdrew support.",
+                C: "It aimed to be more successful than the Copenhagen scheme.",
+                D: "It was made possible by a change in people’s attitudes.",
+                E: "It attracted interest from a range of bike designers."
+            }
+        },
+        mc21: {
+            first: 21,
+            question: "Which <b>TWO</b> of the following statements are made in the text about Amsterdam today?",
+            options: {
+                A: "The majority of residents would like to prevent all cars from entering the city.",
+                B: "There is little likelihood of the city having another bike-sharing scheme.",
+                C: "More trips in the city are made by bike than by any other form of transport.",
+                D: "A bike-sharing scheme would benefit residents who use public transport.",
+                E: "The city has a reputation as a place that welcomes cyclists."
+            }
+        }
+    };
+
+    // ---------- GIẢI THÍCH TIẾNG VIỆT ----------
+    const explanations = {
+        14: {
+            kw: "a description of how people <b>misused</b> a bike-sharing scheme",
+            loc: "Đoạn E, câu 3 và câu 4",
+            quote: "The system, however, was <b>prone to vandalism and theft</b>. ‘After every weekend there would always be <b>a couple of bikes missing</b>,’ Molenaar says.",
+            vi: "\"misused\" (sử dụng sai mục đích) ứng với \"vandalism\" (phá hoại) và \"theft\" (trộm cắp): sau mỗi cuối tuần lại mất vài chiếc xe. \"a description of how\" ứng với lời kể của Molenaar. Đáp án: <b>E</b>.",
+            tip: "Đoạn B cũng có chuyện xe bị lấy đi, nhưng đó là cảnh sát dọn xe, không phải người dân lạm dụng hệ thống."
+        },
+        15: {
+            kw: "why a <b>proposed</b> bike-sharing scheme was <b>turned down</b>",
+            loc: "Đoạn C, câu 5 và câu 6",
+            quote: "Nevertheless, the council <b>rejected</b> the plan. ‘They said that <b>the bicycle belongs to the past</b>. They saw a <b>glorious future for the car</b>,’ says Schimmelpennink.",
+            vi: "\"turned down\" = \"rejected\" (bác bỏ). \"proposed scheme\" ứng với kế hoạch 10.000 xe đạp trắng mà Schimmelpennink trình lên hội đồng thành phố. \"an explanation of why\" ứng với lý do: hội đồng cho rằng xe đạp thuộc về quá khứ, tương lai là của ô tô. Đáp án: <b>C</b>.",
+            tip: "Đoạn B nói cảnh sát phản đối và dọn xe năm 1965, nhưng đó không phải một đề xuất bị bác bỏ, và bài cũng không giải thích lý do."
+        },
+        16: {
+            kw: "a person being <b>unable to profit</b> from their work",
+            loc: "Đoạn F, câu cuối",
+            quote: "‘It's wonderful that this happened,’ he says. ‘But <b>financially I didn't really benefit from it</b>, because I <b>never filed for a patent</b>.’",
+            vi: "\"unable to profit\" = \"financially I didn't really benefit\" (không được lợi về tài chính). \"their work\" ứng với mô hình xe đạp công cộng mà các thành phố trên thế giới làm theo. Nguyên nhân là ông không đăng ký bằng sáng chế. Đáp án: <b>F</b>.",
+            tip: "Đoạn E có \"it wasn't profitable\", nhưng đó là Postbank thấy thẻ chip không có lãi, không phải một người không hưởng lợi từ công sức của mình."
+        },
+        17: {
+            kw: "the <b>potential savings</b> a bike-sharing scheme would bring",
+            loc: "Đoạn C, câu 3 và câu 4",
+            quote: "‘I made serious calculations. It turned out that a white bicycle — per person, per kilometre — would <b>cost the municipality only 10% of what it contributed to public transport</b> per person per kilometre.’",
+            vi: "\"potential savings\" (khoản tiết kiệm có thể có) ứng với phép tính: xe đạp trắng chỉ tốn <b>10%</b> số tiền thành phố bỏ ra cho giao thông công cộng. \"would bring\" khớp với \"would cost\" (giả định, chưa thực hiện). Đáp án: <b>C</b>.",
+            tip: "Đề có NB nên một đoạn có thể là đáp án của nhiều câu. Đoạn C là đáp án của cả câu 15 và câu 17."
+        },
+        18: {
+            kw: "the <b>problems</b> a bike-sharing scheme was <b>intended to solve</b>",
+            loc: "Đoạn A, câu 3",
+            quote: "They believed the scheme, which was known as the Witte Fietsenplan, was <b>an answer to the perceived threats of air pollution and consumerism</b>.",
+            vi: "\"problems\" = \"threats\" (mối đe dọa). \"intended to solve\" = \"an answer to\" (lời giải cho). Hai vấn đề là ô nhiễm không khí và chủ nghĩa tiêu dùng. Đáp án: <b>A</b>.",
+            tip: "Đoạn G cũng nói về việc thành phố bị ô tô chi phối, nhưng đó là sự thay đổi tư duy hiện nay, không phải vấn đề mà chương trình ban đầu muốn giải quyết."
+        },
+        mc19: {
+            loc: "Đoạn D và đoạn E",
+            quote: "(D) ‘<b>Times had changed</b>,’ he recalls. ‘<b>People had become more environmentally conscious</b>, and the Danish experiment had proved that bike-sharing was a real possibility.’<br>(E) But the biggest blow came when <b>Postbank decided to abolish the chip card</b> ... ‘To continue the project we would have needed to set up another system, but <b>the business partner had lost interest</b>.’",
+            vi: "Chương trình năm 1999 ra đời được là nhờ thái độ của người dân đã thay đổi: họ có ý thức về môi trường hơn (<b>D</b>). Chương trình thất bại khi đối tác Postbank bỏ thẻ chip và không còn quan tâm (<b>B</b>).",
+            opts: {
+                A: "Bộ Giao thông Hà Lan <b>quan tâm</b> tới chương trình (\"arousing the interest of the Dutch Ministry of Transport\"), không hề phản đối. Bên phản đối là cảnh sát, và đó là chương trình năm 1965.",
+                B: "\"a partner in the scheme\" = Postbank, \"the business partner\". \"withdrew support\" ứng với \"decided to abolish the chip card\" và \"had lost interest\". \"failed\" ứng với \"the biggest blow\" và việc không thể tiếp tục dự án.",
+                C: "Copenhagen chỉ được nhắc như bằng chứng cho thấy xe đạp công cộng khả thi. Bài không nói chương trình 1999 muốn thành công hơn Copenhagen.",
+                D: "\"a change in people’s attitudes\" = \"Times had changed\", \"People had become more environmentally conscious\". \"made possible\" ứng với việc lần này ông thuyết phục được Bộ Giao thông.",
+                E: "Chỉ có Schimmelpennink thiết kế xe (ông còn tự thiết kế giá để xe tốt hơn). Bài không nói nhiều nhà thiết kế quan tâm tới chương trình."
+            },
+            tip: "Câu hỏi chỉ hỏi về chương trình năm 1999. Hãy loại các phương án dùng thông tin của năm 1965, như chuyện cảnh sát phản đối."
+        },
+        mc21: {
+            loc: "Đoạn G",
+            quote: "In Amsterdam today, 38% of all trips are made by bike and, along with Copenhagen, it is <b>regarded as one of the two most cycle-friendly capitals in the world</b> ... ‘People who travel on the underground don't carry their bikes around. But often they <b>need additional transport to reach their final destination</b>.’",
+            vi: "Amsterdam được xem là một trong hai thủ đô thân thiện với xe đạp nhất thế giới (<b>E</b>). Schimmelpennink cho rằng người đi tàu điện ngầm vẫn cần thêm phương tiện để tới nơi, nên xe đạp công cộng sẽ có ích cho họ (<b>D</b>).",
+            opts: {
+                A: "Bài nói mọi người mong thành phố \"not dominated by cars\" (không bị ô tô chi phối), không nói đa số cư dân muốn cấm <b>tất cả</b> ô tô vào thành phố.",
+                B: "Schimmelpennink \"is optimistic about the future\" (lạc quan về tương lai), nên không thể nói khả năng có chương trình mới là rất thấp.",
+                C: "Bài chỉ nói 38% chuyến đi là bằng xe đạp, không so sánh với các phương tiện khác. Con số 38% chưa đủ để kết luận xe đạp nhiều hơn mọi phương tiện khác.",
+                D: "\"residents who use public transport\" = \"people who travel on the underground\". \"would benefit\" ứng với việc họ \"need additional transport to reach their final destination\".",
+                E: "\"has a reputation as\" = \"is regarded as\". \"a place that welcomes cyclists\" = \"cycle-friendly\"."
+            },
+            tip: "Phương án C là bẫy số liệu: 38% có thể là con số lớn nhất, nhưng bài không nói điều đó. Chỉ chọn phương án mà bài thật sự khẳng định."
+        },
+        23: {
+            kw: "The <b>people who belonged to this group</b> were ______.",
+            loc: "Đoạn A, câu 2",
+            quote: "Provo, the organisation that came up with the idea, was <b>a group of Dutch activists</b> who wanted to change society.",
+            vi: "\"the people who belonged to this group\" ứng với \"a group of Dutch ...\". Chỗ trống cần danh từ chỉ người: <b>activists</b> (các nhà hoạt động).",
+            tip: "Không điền \"Dutch\" vì đó là tính từ chỉ quốc tịch, còn câu đề cần danh từ chỉ nhóm người."
+        },
+        24: {
+            kw: "<b>concerned about</b> damage to the environment and about ______",
+            loc: "Đoạn A, câu 3",
+            quote: "They believed the scheme ... was an answer to the <b>perceived threats of air pollution and consumerism</b>.",
+            vi: "\"concerned about\" ứng với \"perceived threats of\". \"damage to the environment\" = \"air pollution\". Vấn đề còn lại là <b>consumerism</b> (chủ nghĩa tiêu dùng).",
+            tip: "Thứ tự trong đề giống thứ tự trong bài: ô nhiễm trước, chủ nghĩa tiêu dùng sau."
+        },
+        25: {
+            kw: "they <b>handed out</b> ______ that <b>condemned the use of cars</b>",
+            loc: "Đoạn A, câu 5",
+            quote: "They also <b>distributed leaflets describing the dangers of cars</b> and inviting people to use the white bikes.",
+            vi: "\"handed out\" = \"distributed\" (phát). \"condemned the use of cars\" (lên án việc dùng ô tô) ứng với \"describing the dangers of cars\". Đáp án: <b>leaflets</b> (tờ rơi).",
+            tip: "Viết dạng số nhiều \"leaflets\" vì trước chỗ trống không có mạo từ \"a\"."
+        },
+        26: {
+            kw: "the ______ <b>took them away</b>",
+            loc: "Đoạn B, câu 3",
+            quote: "The <b>police</b> were opposed to Provo's initiatives and almost as soon as the white bikes were distributed around the city, <b>they removed them</b>.",
+            vi: "\"took them away\" = \"removed them\". \"almost as quickly as Provo left the bikes around the city\" = \"almost as soon as the white bikes were distributed around the city\". Người dọn xe là <b>police</b> (cảnh sát).",
+            tip: "Không điền \"council\": hội đồng thành phố bác bỏ kế hoạch sau này (đoạn C), còn người lấy xe đi là cảnh sát."
+        }
+    };
+
+    // ---------- TRẠNG THÁI ----------
+    const emptyUser = () => ({ q14:"",q15:"",q16:"",q17:"",q18:"", mc19: [], mc21: [], q23:"",q24:"",q25:"",q26:"" });
+    let user = emptyUser();
+    let submitted = false;
+
+    const kindOf = n => n <= 18 ? 'match' : (n <= 22 ? 'mc' : 'gap');
+    const groupOf = n => n <= 20 ? 'mc19' : 'mc21';
+    const norm = s => (s || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.,;:!?'"’]/g, '');
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    const mcScore = g => user[g].filter(l => CORRECT[g].includes(l)).length;
+    function isCorrect(n) {
+        const k = kindOf(n);
+        if (k === 'match') return user[`q${n}`] === CORRECT[`q${n}`];
+        if (k === 'gap') return CORRECT[`q${n}`].includes(norm(user[`q${n}`]));
+        const g = groupOf(n);
+        return n === mcGroups[g].first ? mcScore(g) >= 1 : mcScore(g) >= 2;
+    }
+    function isAnswered(n) {
+        const k = kindOf(n);
+        if (k === 'mc') { const g = groupOf(n); return n === mcGroups[g].first ? user[g].length >= 1 : user[g].length >= 2; }
+        return !!norm(user[`q${n}`]);
+    }
+
+    function toast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg; t.style.display = 'block';
+        clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 2000);
+    }
+
+    function expHtml(n) {
+        const e = explanations[n];
+        const ok = isCorrect(n);
+        const raw = user[`q${n}`];
+        const key = CORRECT['q' + n];
+        const ans = Array.isArray(key) ? key[0] : key;
+        return `
+            <div class="verdict">${ok ? '✓ Đúng' : '✗ Sai'} | Câu ${n}: Bạn trả lời: <u>${raw ? esc(raw) : '(bỏ trống)'}</u> | Đáp án: <u>${ans}</u></div>
+            <p><b>🔑 Từ khóa:</b> ${e.kw}</p>
+            <p><b>📍 Vị trí:</b> ${e.loc}</p>
+            <div class="quote">${e.quote}</div>
+            <p><b>📖 Giải thích:</b> ${e.vi}</p>
+            ${e.tip ? `<div class="tip">💡 <b>Mẹo:</b> ${e.tip}</div>` : ''}`;
+    }
+
+    function mcExpHtml(g) {
+        const e = explanations[g], first = mcGroups[g].first, s = mcScore(g);
+        const yours = user[g].length ? [...user[g]].sort().join(', ') : '(bỏ trống)';
+        return `
+            <div class="verdict">Câu ${first}–${first + 1}: đúng ${s}/2 | Bạn chọn: <u>${yours}</u> | Đáp án: <u>${CORRECT[g].join(', ')}</u></div>
+            <p><b>📍 Vị trí:</b> ${e.loc}</p>
+            <div class="quote">${e.quote}</div>
+            <p><b>📖 Giải thích:</b> ${e.vi}</p>
+            <p><b>Phân tích từng phương án:</b></p>
+            <ul class="opt-list">
+                ${Object.entries(e.opts).map(([L, why]) => `<li>${CORRECT[g].includes(L) ? '✅' : '❌'} <b>${L}</b>: ${why}</li>`).join('')}
+            </ul>
+            ${e.tip ? `<div class="tip">💡 <b>Mẹo:</b> ${e.tip}</div>` : ''}`;
+    }
+
+    const gapInput = n => `<input type="text" class="gap" id="q-${n}" data-q="${n}" placeholder="${n}" autocomplete="off" spellcheck="false" value="${esc(user['q' + n])}" ${submitted ? 'disabled' : ''}>`;
+
+    function renderQuiz() {
+        const dis = submitted ? 'disabled' : '';
+        let html = `
+        <div class="q-block" id="block-match">
+            <h2>Questions 14–18</h2>
+            <div class="q-instr">
+                <p>Reading Passage has seven paragraphs, <b>A–G</b>.</p>
+                <p>Which paragraph contains the following information?</p>
+                <p>Write the correct letter, <b>A–G</b>, in boxes 14–18 on your answer sheet.</p>
+                <p><b>NB</b> You may use any letter more than once.</p>
+            </div>
+            <div class="match-wrap">
+            <table class="match-table">
+                <thead><tr><th></th>${PARAS.map(L => `<th>${L}</th>`).join('')}</tr></thead>
+                <tbody>
+                ${matchItems.map(it => `
+                    <tr id="q-${it.num}">
+                        <td><b>${it.num}</b>${it.text}</td>
+                        ${PARAS.map(L => `<td class="cell" data-q="${it.num}" data-val="${L}"><input type="radio" name="q${it.num}" value="${L}" aria-label="${it.num} ${L}" ${user['q' + it.num] === L ? 'checked' : ''} ${dis}></td>`).join('')}
+                    </tr>`).join('')}
+                </tbody>
+            </table>
+            </div>
+            <div class="exp-title" id="matchExpTitle">Giải thích chi tiết câu 14–18</div>
+            ${matchItems.map(it => `<div class="exp" id="exp-${it.num}"></div>`).join('')}
+        </div>`;
+
+        for (const g of ['mc19', 'mc21']) {
+            const G = mcGroups[g], f = G.first;
+            html += `
+        <div class="q-block" id="q-${f}">
+            <h2 id="q-${f + 1}">Questions ${f} and ${f + 1}</h2>
+            <div class="q-instr">
+                <p>Choose <b>TWO</b> letters, <b>A–E</b>.</p>
+                <p>Write the correct letters in boxes ${f} and ${f + 1} on your answer sheet.</p>
+            </div>
+            <div class="mc-question">${G.question}</div>
+            <div class="mc-options" id="opts-${g}">
+                ${Object.entries(G.options).map(([L, t]) => `
+                <label data-val="${L}"><input type="checkbox" value="${L}" ${user[g].includes(L) ? 'checked' : ''} ${dis}><b>${L}</b><span>${t}</span></label>`).join('')}
+            </div>
+            <div class="exp" id="exp-${g}"></div>
+        </div>`;
+        }
+
+        html += `
+        <div class="q-block" id="block-gap">
+            <h2>Questions 23–26</h2>
+            <div class="q-instr">
+                <p>Complete the summary below.</p>
+                <p>Choose <b>ONE WORD ONLY</b> from the passage for each answer.</p>
+                <p>Write your answers in boxes 23–26 on your answer sheet.</p>
+            </div>
+            <div class="notes-box">
+                <h3>The first urban bike-sharing scheme</h3>
+                <p>The first bike-sharing scheme was the idea of Provo. The people who belonged to this group were ${gapInput(23)}. They were concerned about damage to the environment and about ${gapInput(24)}, and believed that the bike-sharing scheme would draw attention to these issues. As well as painting some bikes white, they handed out ${gapInput(25)} that condemned the use of cars. However, the scheme was not a great success: almost as quickly as Provo left the bikes around the city, the ${gapInput(26)} took them away.</p>
+            </div>
+            <div class="exp-title" id="gapExpTitle">Giải thích chi tiết câu 23–26</div>
+            ${[23, 24, 25, 26].map(n => `<div class="exp" id="exp-${n}"></div>`).join('')}
+        </div>`;
+        html += `<button class="btn-submit" id="submitQuizBtn" style="width:100%;padding:12px" ${dis}>Nộp bài và xem giải thích</button>`;
+
+        document.getElementById('quiz-container').innerHTML = html;
+
+        for (let n = 14; n <= 18; n++) {
+            document.querySelectorAll(`input[name="q${n}"]`).forEach(r => r.addEventListener('change', e => {
+                if (e.target.checked) user[`q${n}`] = e.target.value;
+                updateNav();
+            }));
+        }
+        document.querySelectorAll('.match-table td.cell').forEach(td => td.addEventListener('click', e => {
+            if (submitted || e.target.tagName === 'INPUT' || !getSelection().isCollapsed) return;
+            const r = td.querySelector('input'); r.checked = true; r.dispatchEvent(new Event('change'));
+        }));
+        for (const g of ['mc19', 'mc21']) {
+            document.querySelectorAll(`#opts-${g} input`).forEach(cb => cb.addEventListener('change', e => {
+                const v = e.target.value;
+                if (e.target.checked) {
+                    if (user[g].length >= 2) { e.target.checked = false; toast('Chỉ được chọn TWO (2) phương án.'); return; }
+                    user[g].push(v);
+                } else user[g] = user[g].filter(x => x !== v);
+                updateNav();
+            }));
+        }
+        document.querySelectorAll('.gap').forEach(inp => inp.addEventListener('input', e => {
+            user[`q${e.target.dataset.q}`] = e.target.value;
+            updateNav();
+        }));
+        document.getElementById('submitQuizBtn').addEventListener('click', evaluateQuiz);
+        updateNav();
+    }
+
+    function buildNav() {
+        const nav = document.getElementById('navPart');
+        let h = `<span>Part 2</span>`;
+        for (let n = 14; n <= 26; n++) h += `<button class="nav-num" id="nav-${n}" data-q="${n}">${n}</button>`;
+        nav.innerHTML = h;
+        nav.querySelectorAll('.nav-num').forEach(b => b.addEventListener('click', () => {
+            const n = +b.dataset.q;
+            const k = kindOf(n);
+            const target = document.getElementById(`q-${k === 'mc' ? mcGroups[groupOf(n)].first : n}`);
+            if (!target) return;
+            target.scrollIntoView({ behavior: 'smooth', block: k === 'mc' ? 'start' : 'center' });
+            if (k === 'gap' && !submitted) setTimeout(() => target.focus({ preventScroll: true }), 300);
+        }));
+    }
+
+    function updateNav() {
+        for (let n = 14; n <= 26; n++) {
+            const b = document.getElementById(`nav-${n}`);
+            b.className = 'nav-num';
+            if (submitted) b.classList.add(isCorrect(n) ? 'correct' : 'wrong');
+            else if (isAnswered(n)) b.classList.add('answered');
+        }
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        let blanks = 0;
+        for (let n = 14; n <= 26; n++) if (!isAnswered(n)) blanks++;
+        if (blanks > 0 && !confirm(`Bạn còn ${blanks} câu chưa trả lời. Vẫn nộp bài?`)) return;
+
+        submitted = true;
+        let score = 0;
+        for (const n of [14, 15, 16, 17, 18, 23, 24, 25, 26]) {
+            const ok = isCorrect(n);
+            if (ok) score++;
+            const box = document.getElementById(`exp-${n}`);
+            box.innerHTML = expHtml(n);
+            box.className = `exp show ${ok ? 'ok' : 'bad'}`;
+            if (n <= 18) {
+                document.querySelectorAll(`#q-${n} td.cell`).forEach(td => {
+                    if (td.dataset.val === CORRECT['q' + n]) td.classList.add('is-correct');
+                    else if (td.dataset.val === user['q' + n]) td.classList.add('is-wrong');
+                });
+            } else {
+                document.getElementById(`q-${n}`).classList.add(ok ? 'correct' : 'wrong');
+            }
+        }
+        for (const g of ['mc19', 'mc21']) {
+            const s = mcScore(g);
+            score += s;
+            const box = document.getElementById(`exp-${g}`);
+            box.innerHTML = mcExpHtml(g);
+            box.className = `exp show ${s === 2 ? 'ok' : 'bad'}`;
+            document.querySelectorAll(`#opts-${g} label`).forEach(l => {
+                if (CORRECT[g].includes(l.dataset.val)) l.classList.add('is-correct');
+                else if (user[g].includes(l.dataset.val)) l.classList.add('is-wrong');
+            });
+        }
+        ['matchExpTitle', 'gapExpTitle'].forEach(id => document.getElementById(id).classList.add('show'));
+
+        document.querySelectorAll('.quiz-panel input').forEach(el => el.disabled = true);
+        document.getElementById('submitQuizBtn').disabled = true;
+        document.getElementById('navSubmitBtn').disabled = true;
+        document.getElementById('scoreDisplay').innerText = `${score} / 13`;
+
+        const summary = document.getElementById('summary');
+        summary.innerHTML = `<b>Kết quả: ${score}/13 câu đúng.</b>`;
+        summary.classList.add('show');
+        document.getElementById('quizPanel').scrollTo({ top: 0, behavior: 'smooth' });
+        updateNav();
+    }
+
+    function resetAll() {
+        clearAllHighlights();
+        submitted = false;
+        user = emptyUser();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+        document.getElementById('summary').classList.remove('show');
+        document.getElementById('navSubmitBtn').disabled = false;
+        renderQuiz();
+        document.getElementById('quizPanel').scrollTo({ top: 0 });
+    }
+
+    // ---------- HIGHLIGHT & NOTES (giống IELTS trên máy tính) ----------
+    const hl = { notes: {}, seq: 0 };
+    const hlMenu = document.getElementById('hlMenu');
+    const notePop = document.getElementById('notePop');
+    let pendingRange = null, activeId = null, noteId = null;
+
+    function hlRoot(node) {
+        const el = node && (node.nodeType === 1 ? node : node.parentElement);
+        if (!el || el.closest('input, textarea, button, .hl-menu, .note-pop, .navbar, .topbar')) return null;
+        return el.closest('.reading-panel, .quiz-panel');
+    }
+
+    function wrapRange(range, id) {
+        let root = range.commonAncestorContainer;
+        if (root.nodeType !== 1) root = root.parentNode;
+        const nodes = [];
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: n => (range.intersectsNode(n) && n.nodeValue.trim() &&
+                !n.parentElement.closest('input, textarea, button, script, style'))
+                ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+        });
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        if (root.nodeType === 3 && range.intersectsNode(root)) nodes.push(root);
+        let made = 0;
+        nodes.forEach(n => {
+            const start = n === range.startContainer ? range.startOffset : 0;
+            const end = n === range.endContainer ? range.endOffset : n.length;
+            if (start >= end) return;
+            if (end < n.length) n.splitText(end);
+            const target = start > 0 ? n.splitText(start) : n;
+            if (!target.nodeValue.trim()) return;
+            const m = document.createElement('mark');
+            m.className = 'hl';
+            m.dataset.id = id;
+            target.parentNode.insertBefore(m, target);
+            m.appendChild(target);
+            made++;
+        });
+        return made;
+    }
+
+    const marksOf = id => document.querySelectorAll(`mark.hl[data-id="${id}"]`);
+
+    function unwrap(id) {
+        marksOf(id).forEach(m => {
+            const p = m.parentNode;
+            while (m.firstChild) p.insertBefore(m.firstChild, m);
+            p.removeChild(m);
+            p.normalize();
+        });
+        delete hl.notes[id];
+    }
+
+    function clearAllHighlights() {
+        [...new Set([...document.querySelectorAll('mark.hl')].map(m => m.dataset.id))].forEach(unwrap);
+        hl.notes = {};
+    }
+
+    function refreshNote(id) {
+        const marks = marksOf(id);
+        const txt = hl.notes[id];
+        marks.forEach((m, k) => {
+            m.classList.toggle('has-note', !!txt);
+            m.classList.toggle('note-end', !!txt && k === marks.length - 1);
+            if (txt) m.title = txt; else m.removeAttribute('title');
+        });
+    }
+
+    function place(el, x, y) {
+        el.style.display = 'block';
+        const w = el.offsetWidth, h = el.offsetHeight;
+        el.style.left = Math.max(6, Math.min(x - w / 2, innerWidth - w - 6)) + 'px';
+        el.style.top = Math.max(6, Math.min(y + h > innerHeight - 6 ? y - h - 30 : y, innerHeight - h - 6)) + 'px';
+    }
+
+    function showMenu(x, y, mode) {
+        hlMenu.innerHTML = mode === 'new'
+            ? `<button data-a="hl">Highlight</button><button data-a="note">Notes</button>`
+            : `<button data-a="note">${hl.notes[activeId] ? 'Edit note' : 'Notes'}</button><button data-a="clear">Clear</button><button data-a="clearall">Clear all</button>`;
+        place(hlMenu, x, y);
+    }
+    const hideMenu = () => { hlMenu.style.display = 'none'; };
+    const hideNote = () => { notePop.style.display = 'none'; noteId = null; };
+
+    function openNote(id) {
+        noteId = id;
+        const marks = marksOf(id);
+        if (!marks.length) return;
+        const quote = [...marks].map(m => m.textContent).join(' ');
+        document.getElementById('npQuote').textContent = '"' + (quote.length > 90 ? quote.slice(0, 90) + '…' : quote) + '"';
+        document.getElementById('npText').value = hl.notes[id] || '';
+        const r = marks[marks.length - 1].getBoundingClientRect();
+        place(notePop, r.left + r.width / 2, r.bottom + 8);
+        document.getElementById('npText').focus();
+    }
+
+    function handlePointer(e) {
+        if (e.target.closest && e.target.closest('.hl-menu, .note-pop')) return false;
+        const sel = getSelection();
+        if (sel.rangeCount && !sel.isCollapsed) {
+            const range = sel.getRangeAt(0);
+            const r1 = hlRoot(range.startContainer), r2 = hlRoot(range.endContainer);
+            if (r1 && r1 === r2 && range.toString().trim()) {
+                pendingRange = range.cloneRange();
+                const rects = [...range.getClientRects()].filter(r => r.width > 0 && r.bottom > 0 && r.top < innerHeight);
+                const rect = rects.length ? rects[rects.length - 1] : range.getBoundingClientRect();
+                const x = e.clientX ?? rect.right, y = e.clientY != null ? Math.max(e.clientY, rect.bottom) : rect.bottom;
+                showMenu(x, Math.min(y, innerHeight - 10) + 8, 'new');
+                return true;
+            }
+        }
+        const mark = e.target.closest && e.target.closest('mark.hl');
+        if (mark) {
+            activeId = mark.dataset.id;
+            const x = e.clientX ?? mark.getBoundingClientRect().left;
+            const y = e.clientY ?? mark.getBoundingClientRect().bottom;
+            showMenu(x, y + 12, 'existing');
+            return true;
+        }
+        hideMenu();
+        return false;
+    }
+
+    document.addEventListener('mouseup', e => setTimeout(() => handlePointer(e), 0));
+    document.addEventListener('touchend', e => setTimeout(() => handlePointer({
+        target: e.target,
+        clientX: e.changedTouches[0]?.clientX,
+        clientY: e.changedTouches[0]?.clientY
+    }), 250));
+    document.addEventListener('contextmenu', e => {
+        const inMark = e.target.closest && e.target.closest('mark.hl');
+        const sel = getSelection();
+        if (inMark || (!sel.isCollapsed && hlRoot(sel.anchorNode))) e.preventDefault();
+    });
+    document.addEventListener('mousedown', e => {
+        if (!e.target.closest('.note-pop') && notePop.style.display === 'block') hideNote();
+    });
+
+    hlMenu.addEventListener('mousedown', e => e.preventDefault());
+    hlMenu.addEventListener('click', e => {
+        const a = e.target.dataset.a;
+        if (!a) return;
+        if (a === 'hl' || (a === 'note' && pendingRange && hlMenu.querySelector('[data-a="hl"]'))) {
+            const id = 'h' + (++hl.seq);
+            if (wrapRange(pendingRange, id)) {
+                getSelection().removeAllRanges();
+                if (a === 'note') { hideMenu(); openNote(id); return; }
+            }
+        } else if (a === 'note') {
+            hideMenu(); openNote(activeId); return;
+        } else if (a === 'clear') {
+            unwrap(activeId);
+        } else if (a === 'clearall') {
+            clearAllHighlights();
+        }
+        pendingRange = null;
+        hideMenu();
+    });
+
+    document.getElementById('npSave').addEventListener('click', () => {
+        const t = document.getElementById('npText').value.trim();
+        if (t) hl.notes[noteId] = t; else delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npDelete').addEventListener('click', () => {
+        delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npCancel').addEventListener('click', hideNote);
+    document.querySelectorAll('.reading-panel, .quiz-panel').forEach(p => p.addEventListener('scroll', () => { hideMenu(); hideNote(); }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideMenu(); hideNote(); } });
+
+    // ---------- TỪ VỰNG ----------
+    const vocabulary = [
+        { w: "original", lvl: "b1", en: "first or earliest", vn: "Ban đầu, nguyên bản", syn: "initial, first", ipa: "/əˈrɪdʒ.ɪ.nəl/" },
+        { w: "urban", lvl: "b1", en: "relating to a city", vn: "Đô thị", syn: "city, metropolitan", ipa: "/ˈɜː.bən/" },
+        { w: "scheme", lvl: "b2", en: "organized plan", vn: "Kế hoạch, chương trình", syn: "plan, project", ipa: "/skiːm/" },
+        { w: "dates back to", lvl: "b2", en: "originates from", vn: "Có từ, bắt nguồn từ", syn: "originates in, stems from", ipa: "phrase" },
+        { w: "came up with", lvl: "b2", en: "thought of, invented", vn: "Nghĩ ra, đề xuất", syn: "devised, conceived", ipa: "phrase" },
+        { w: "Dutch", lvl: "b1", en: "from the Netherlands", vn: "Hà Lan", syn: "Netherlandic", ipa: "/dʌtʃ/" },
+        { w: "perceived", lvl: "b2", en: "seen or regarded", vn: "Được nhận thức", syn: "viewed, considered", ipa: "/pəˈsiːvd/" },
+        { w: "consumerism", lvl: "c1", en: "preoccupation with buying goods", vn: "Chủ nghĩa tiêu dùng", syn: "materialism", ipa: "/kənˈsjuː.mə.rɪ.zəm/" },
+        { w: "distributed", lvl: "b2", en: "gave out, spread", vn: "Phân phối", syn: "dispersed, allocated", ipa: "/dɪˈstrɪb.juː.tɪd/" },
+        { w: "leaflets", lvl: "b2", en: "printed sheets of paper for advertising", vn: "Tờ rơi", syn: "brochures, flyers", ipa: "/ˈliː.flət/" },
+        { w: "involved", lvl: "b2", en: "participating", vn: "Tham gia", syn: "engaged, participating", ipa: "/ɪnˈvɒlvd/" },
+        { w: "recalls", lvl: "b2", en: "remembers", vn: "Nhớ lại", syn: "remembers, recollects", ipa: "/rɪˈkɔːlz/" },
+        { w: "a great deal of", lvl: "b1", en: "a large amount", vn: "Nhiều, rất nhiều", syn: "much, plenty of", ipa: "phrase" },
+        { w: "struggled", lvl: "b2", en: "tried hard", vn: "Đấu tranh", syn: "fought, labored", ipa: "/ˈstrʌɡ.əld/" },
+        { w: "get off the ground", lvl: "b2", en: "start successfully", vn: "Khởi đầu thành công", syn: "launch, begin", ipa: "phrase" },
+        { w: "opposed to", lvl: "b2", en: "against", vn: "Phản đối", syn: "against, in opposition to", ipa: "phrase" },
+        { w: "initiatives", lvl: "c1", en: "new plans", vn: "Sáng kiến", syn: "proposals, schemes", ipa: "/ɪˈnɪʃ.ə.tɪvz/" },
+        { w: "symbolic", lvl: "b2", en: "representative", vn: "Mang tính biểu tượng", syn: "representative, emblematic", ipa: "/sɪmˈbɒl.ɪk/" },
+        { w: "council", lvl: "b2", en: "administrative body", vn: "Hội đồng", syn: "assembly, committee", ipa: "/ˈkaʊn.səl/" },
+        { w: "seized", lvl: "b2", en: "took eagerly", vn: "Nắm bắt", syn: "grabbed, exploited", ipa: "/siːzd/" },
+        { w: "present", lvl: "b1", en: "introduce or show", vn: "Trình bày, giới thiệu", syn: "show, introduce", ipa: "/prɪˈzent/" },
+        { w: "elaborate", lvl: "c1", en: "detailed", vn: "Chi tiết", syn: "intricate, detailed", ipa: "/ɪˈlæb.ər.ət/" },
+        { w: "municipality", lvl: "b2", en: "local administrative district", vn: "Khu tự quản, thành phố", syn: "city, local authority", ipa: "/mjuːˌnɪs.ɪˈpæl.ə.ti/" },
+        { w: "turned out", lvl: "b2", en: "proved to be the case", vn: "Hóa ra", syn: "ended up, proved", ipa: "phrase" },
+        { w: "contributed", lvl: "b2", en: "gave", vn: "Đóng góp", syn: "donated, provided", ipa: "/kənˈtrɪb.juː.tɪd/" },
+        { w: "rejected", lvl: "b2", en: "refused", vn: "Từ chối, bác bỏ", syn: "refused, dismissed", ipa: "/rɪˈdʒek.tɪd/" },
+        { w: "glorious", lvl: "b2", en: "magnificent", vn: "Huy hoàng", syn: "splendid, magnificent", ipa: "/ˈɡlɔː.ri.əs/" },
+        { w: "discouraged", lvl: "b2", en: "lost hope", vn: "Nản lòng", syn: "disheartened", ipa: "/dɪˈskʌr.ɪdʒd/" },
+        { w: "deposit", lvl: "b2", en: "money paid as guarantee", vn: "Tiền đặt cọc", syn: "down payment", ipa: "/dɪˈpɒz.ɪt/" },
+        { w: "dropped", lvl: "b1", en: "let fall", vn: "Thả, bỏ", syn: "released, inserted", ipa: "/drɒpt/" },
+        { w: "arousing", lvl: "c1", en: "stimulating", vn: "Kích thích", syn: "provoking", ipa: "/əˈraʊ.zɪŋ/" },
+        { w: "environmentally conscious", lvl: "c1", en: "eco-aware", vn: "Có ý thức môi trường", syn: "green, eco-friendly", ipa: "phrase" },
+        { w: "possibility", lvl: "b2", en: "chance", vn: "Khả năng", syn: "potential", ipa: "/ˌpɒs.əˈbɪl.ə.ti/" },
+        { w: "conspicuous", lvl: "c1", en: "noticeable", vn: "Nổi bật", syn: "prominent", ipa: "/kənˈspɪk.ju.əs/" },
+        { w: "sturdy", lvl: "b2", en: "strong", vn: "Chắc chắn", syn: "robust", ipa: "/ˈstɜː.di/" },
+        { w: "racks", lvl: "b2", en: "frames for holding things", vn: "Giá đỡ", syn: "stands, holders", ipa: "/ræks/" },
+        { w: "stations", lvl: "b1", en: "places where transport stops", vn: "Trạm, điểm dừng", syn: "stops, depots", ipa: "/ˈsteɪ.ʃənz/" },
+        { w: "prone to", lvl: "c1", en: "susceptible", vn: "Dễ bị", syn: "liable to", ipa: "phrase" },
+        { w: "vandalism", lvl: "b2", en: "deliberate destruction", vn: "Hành vi phá hoại", syn: "damage, defacement", ipa: "/ˈvæn.dəl.ɪ.zəm/" },
+        { w: "theft", lvl: "b2", en: "act of stealing", vn: "Trộm cắp", syn: "stealing, robbery", ipa: "/θeft/" },
+        { w: "instantly", lvl: "b2", en: "immediately", vn: "Ngay lập tức", syn: "immediately, at once", ipa: "/ˈɪn.stənt.li/" },
+        { w: "blow", lvl: "b2", en: "setback", vn: "Đòn, cú sốc", syn: "setback, shock", ipa: "/bləʊ/" },
+        { w: "abolish", lvl: "b2", en: "end formally", vn: "Bãi bỏ", syn: "eliminate", ipa: "/əˈbɒl.ɪʃ/" },
+        { w: "profitable", lvl: "b2", en: "making money", vn: "Có lợi nhuận", syn: "lucrative", ipa: "/ˈprɒf.ɪ.tə.bəl/" },
+        { w: "pivotal", lvl: "c1", en: "crucial", vn: "Then chốt", syn: "critical", ipa: "/ˈpɪv.ə.təl/" },
+        { w: "corporation", lvl: "b2", en: "large company", vn: "Tập đoàn", syn: "company, firm", ipa: "/ˌkɔː.pəˈreɪ.ʃən/" },
+        { w: "decisive", lvl: "c1", en: "conclusive", vn: "Quyết định", syn: "determining", ipa: "/dɪˈsaɪ.sɪv/" },
+        { w: "boasts", lvl: "b2", en: "proudly has", vn: "Tự hào có", syn: "possesses, flaunts", ipa: "/bəʊsts/" },
+        { w: "modelled on", lvl: "b2", en: "based on", vn: "Mô phỏng theo", syn: "patterned after", ipa: "phrase" },
+        { w: "filed for", lvl: "b2", en: "formally applied for", vn: "Nộp đơn xin", syn: "applied for, submitted", ipa: "phrase" },
+        { w: "patent", lvl: "b2", en: "exclusive right", vn: "Bằng sáng chế", syn: "copyright", ipa: "/ˈpeɪ.tənt/" },
+        { w: "regarded", lvl: "b2", en: "considered", vn: "Được coi là", syn: "considered, viewed", ipa: "/rɪˈɡɑː.dɪd/" },
+        { w: "additional", lvl: "c1", en: "extra", vn: "Bổ sung", syn: "further", ipa: "/əˈdɪʃ.ən.əl/" },
+        { w: "destination", lvl: "b2", en: "end point", vn: "Điểm đến", syn: "goal", ipa: "/ˌdes.tɪˈneɪ.ʃən/" },
+        { w: "optimistic", lvl: "b2", en: "hopeful", vn: "Lạc quan", syn: "positive", ipa: "/ˌɒp.tɪˈmɪs.tɪk/" },
+        { w: "stand a chance", lvl: "b2", en: "have a possibility of success", vn: "Có cơ hội", syn: "have a shot", ipa: "phrase" },
+        { w: "mentality", lvl: "c1", en: "mindset", vn: "Tư duy", syn: "outlook", ipa: "/menˈtæl.ə.ti/" },
+        { w: "longs for", lvl: "b2", en: "desires strongly", vn: "Khao khát", syn: "yearns for, craves", ipa: "phrase" },
+        { w: "dominated", lvl: "b2", en: "controlled", vn: "Thống trị", syn: "overpowered", ipa: "/ˈdɒm.ɪ.neɪ.tɪd/" }
+    ];
+
+    const tbodyVocab = document.getElementById("vocab-table-body");
+    tbodyVocab.innerHTML = vocabulary.map(item =>
+        `<tr><td><b style="color:var(--${item.lvl}-color)">${item.w}</b><span class="level-badge" style="background:var(--${item.lvl}-color)">${item.lvl.toUpperCase()}</span></td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td></tr>`
+    ).join('');
+
+    let activeTooltip = null, hideTimeout = null;
+    function getTooltipContent(wordKey) {
+        const e = vocabulary.find(v => v.w.toLowerCase() === wordKey.toLowerCase());
+        return e
+            ? `<b>${e.w} (${e.lvl.toUpperCase()})</b><i>${e.ipa}</i><br>🇬🇧 ${e.en}<br>🇻🇳 ${e.vn}<div class="synonym">🔁 Synonyms: ${e.syn}</div>${e.context ? `<div class="context-note">📌 Example: ${e.context}</div>` : ''}`
+            : `<b>${wordKey}</b>Meaning: (not found)`;
+    }
+    function showTooltip(e) {
+        const target = e.currentTarget, word = target.dataset.word;
+        if (!word || hlMenu.style.display === 'block') return;
+        clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        const div = document.createElement('div');
+        div.className = 'dynamic-tooltip';
+        div.innerHTML = getTooltipContent(word);
+        document.body.appendChild(div);
+        const r = target.getBoundingClientRect(), t = div.getBoundingClientRect();
+        let top = r.top - t.height - 10, left = r.left + r.width / 2 - t.width / 2;
+        if (top < 10) top = r.bottom + 10;
+        left = Math.max(10, Math.min(left, innerWidth - t.width - 10));
+        div.style.top = top + 'px'; div.style.left = left + 'px';
+        activeTooltip = div;
+    }
+    function hideTooltip() {
+        clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => { if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; } }, 120);
+    }
+    document.querySelectorAll('.v').forEach(el => {
+        el.addEventListener('mouseenter', showTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        el.addEventListener('click', () => {
+            if (!getSelection().isCollapsed || !('speechSynthesis' in window)) return;
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(el.dataset.word);
+            u.lang = 'en-GB';
+            speechSynthesis.speak(u);
+        });
+    });
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    document.getElementById('navSubmitBtn').addEventListener('click', evaluateQuiz);
+    buildNav();
+    renderQuiz();
+</script>
+</body>
+</html>
